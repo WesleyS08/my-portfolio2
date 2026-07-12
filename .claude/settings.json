@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chromium-cli --help)",
+      "Bash(npx --yes playwright --version)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill //F //PID 38504)",
+      "Bash(node test-scouter.js)"
+    ]
+  }
+}

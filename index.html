@@ -27,6 +27,35 @@
 </head>
 <body>
 
+<!-- Cover: capa de volume de mangá que abre revelando o site -->
+<div class="cover-wrap" id="coverWrap">
+  <div class="cover-page" id="coverPage" role="button" tabindex="0" aria-label="Abrir portfólio">
+    <div class="tone-dark" style="position:absolute;inset:0;opacity:0.5;"></div>
+    <div class="cover-speedlines">
+      <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+        <g opacity="0.08" stroke="#fff" stroke-width="1">
+          <line x1="400" y1="300" x2="0" y2="0"/><line x1="400" y1="300" x2="200" y2="0"/>
+          <line x1="400" y1="300" x2="600" y2="0"/><line x1="400" y1="300" x2="800" y2="0"/>
+          <line x1="400" y1="300" x2="0" y2="600"/><line x1="400" y1="300" x2="300" y2="600"/>
+          <line x1="400" y1="300" x2="500" y2="600"/><line x1="400" y1="300" x2="800" y2="600"/>
+        </g>
+      </svg>
+    </div>
+    <div class="cover-body">
+      <div class="cover-badge-wrap">
+        <div class="cover-burst"></div>
+        <div class="cover-vol-badge">VOL<br>01</div>
+      </div>
+      <div class="cover-title" id="coverTitle">WESLEY<br>SILVA</div>
+      <div class="cover-subtitle">Full Stack Developer &middot; Portfólio</div>
+      <div class="cover-obi"><span>Sistemas em produção &middot; Laravel &middot; React Native &middot; Automação</span></div>
+    </div>
+    <div class="cover-page-shade"></div>
+    <div class="cover-hint">Toque para abrir &rarr;</div>
+    <div class="cover-byline">W.DEV STUDIOS &middot; 2026</div>
+  </div>
+</div>
+
 <div class="impact-flash"></div>
 <div id="scroll-progress"></div>
 
@@ -534,6 +563,11 @@
   <p>&copy; 2026 <strong>Wesley S.</strong> — Feito com café, código e espírito nakama</p>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.umd.js"></script>
 <script src="js/manga.js"></script>
+<script src="js/animations.js"></script>
 </body>
 </html>
