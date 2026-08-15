@@ -5,11 +5,13 @@
   var hasAnime=typeof window.anime==='function';
   var hasGsap=!!(window.gsap&&window.ScrollTrigger);
   var hasGsapCore=!!window.gsap;
+  var isWesleyMode=document.documentElement.classList.contains('mode-wesley');
 
   // ── Capa de volume de mangá: intro (anime.js) + abertura em flip (GSAP) ──
+  // ONLY in WesleyOS mode
   var coverWrap=document.getElementById('coverWrap');
   var coverPage=document.getElementById('coverPage');
-  if(coverWrap&&coverPage){
+  if(isWesleyMode&&coverWrap&&coverPage){
     document.documentElement.style.overflow='hidden';
 
     var burstEl=coverPage.querySelector('.cover-burst');
@@ -174,10 +176,12 @@
   }
 
   // ── anime.js: medidor de poder no hero (estilo scouter) ──
-  var powerRing=document.getElementById('powerRingFill');
-  var powerValue=document.getElementById('powerValue');
-  var powerOver=document.getElementById('powerOver');
-  if(powerRing&&powerValue){
+  // ONLY in WesleyOS mode
+  if(isWesleyMode){
+    var powerRing=document.getElementById('powerRingFill');
+    var powerValue=document.getElementById('powerValue');
+    var powerOver=document.getElementById('powerOver');
+    if(powerRing&&powerValue){
     var powerTarget=9001;
     var ringLen=540;
     if(hasAnime){
@@ -202,32 +206,36 @@
       powerRing.style.strokeDashoffset=0;
       if(powerOver){powerOver.style.opacity=1;powerOver.classList.add('pulsing');}
     }
+    }
   }
 
   // ── anime.js: contadores do hero ──
-  document.querySelectorAll('.hero-stat-num').forEach(function(el){
-    var text=el.textContent.trim();
-    var match=text.match(/^(\d+)/);
-    if(!match) return;
-    var target=parseInt(match[1],10);
-    var suffix=text.replace(match[1],'');
-    el.textContent='0'+suffix;
-    var delay=parseFloat(getComputedStyle(el.parentElement).animationDelay)||1.5;
-    var startDelay=delay*1000+200;
-    if(hasAnime){
-      var counter={val:0};
-      anime({
-        targets:counter,
-        val:target,
-        duration:800,
-        delay:startDelay,
-        easing:'easeOutCubic',
-        update:function(){el.textContent=Math.round(counter.val)+suffix;}
-      });
-    }else{
-      setTimeout(function(){el.textContent=target+suffix;},startDelay);
-    }
-  });
+  // ONLY in WesleyOS mode
+  if(isWesleyMode){
+    document.querySelectorAll('.hero-stat-num').forEach(function(el){
+      var text=el.textContent.trim();
+      var match=text.match(/^(\d+)/);
+      if(!match) return;
+      var target=parseInt(match[1],10);
+      var suffix=text.replace(match[1],'');
+      el.textContent='0'+suffix;
+      var delay=parseFloat(getComputedStyle(el.parentElement).animationDelay)||1.5;
+      var startDelay=delay*1000+200;
+      if(hasAnime){
+        var counter={val:0};
+        anime({
+          targets:counter,
+          val:target,
+          duration:800,
+          delay:startDelay,
+          easing:'easeOutCubic',
+          update:function(){el.textContent=Math.round(counter.val)+suffix;}
+        });
+      }else{
+        setTimeout(function(){el.textContent=target+suffix;},startDelay);
+      }
+    });
+  }
 
   // ── GSAP + ScrollTrigger: reveal dos painéis ao rolar ──
   if(hasGsap){
@@ -252,6 +260,50 @@
         }
       );
     });
+
+    // ── 3D SCROLL: Chapter Dividers, Panels, Power Scouter ──
+    // ONLY in WesleyOS mode
+    if(isWesleyMode){
+      document.querySelectorAll('.chapter-divider').forEach(function(divider){
+        var num=divider.querySelector('.chapter-divider-num');
+        var title=divider.querySelector('.chapter-divider-title');
+        var line=divider.querySelector('.chapter-divider-line');
+        if(num){
+          gsap.fromTo(num,
+            {rotateY:-90,transformOrigin:'left center'},
+            {rotateY:0,duration:1,ease:'power2.out',scrollTrigger:{trigger:divider,start:'top 80%',end:'top 40%',scrub:true}}
+          );
+        }
+        if(title){
+          gsap.fromTo(title,
+            {translateZ:-40,opacity:0.5},
+            {translateZ:0,opacity:1,duration:1,ease:'power2.out',scrollTrigger:{trigger:divider,start:'top 80%',end:'top 40%',scrub:true}}
+          );
+        }
+        if(line){
+          gsap.fromTo(line,
+            {scaleX:0,transformOrigin:'left center'},
+            {scaleX:1,duration:1,ease:'power2.out',scrollTrigger:{trigger:divider,start:'top 80%',end:'top 40%',scrub:true}}
+          );
+        }
+      });
+
+      document.querySelectorAll('.panel').forEach(function(panel){
+        gsap.fromTo(panel,
+          {rotateX:2,translateZ:-30,transformOrigin:'center bottom'},
+          {rotateX:0,translateZ:0,duration:1,ease:'none',scrollTrigger:{trigger:panel,start:'top 90%',end:'top 50%',scrub:true}}
+        );
+      });
+
+      var powerScouter=document.querySelector('.power-scouter');
+      if(powerScouter){
+        gsap.to(powerScouter,{
+          rotateZ:-15,scale:0.8,ease:'none',
+          scrollTrigger:{trigger:powerScouter,start:'top 20%',end:'bottom top',scrub:true}
+        });
+      }
+    }
+
   }else{
     // Fallback sem GSAP: garante que os painéis fiquem visíveis
     document.querySelectorAll('.reveal').forEach(function(p){

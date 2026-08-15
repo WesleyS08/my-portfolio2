@@ -22,7 +22,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="src/styles/manga.css">
 </head>
 <body>
@@ -83,11 +83,20 @@
     <a href="#experiencia">Experiencia</a>
     <a href="#contato">Contato</a>
   </div>
-  <button class="mobile-btn" id="mobileBtn" aria-label="Menu">
-    <span class="bar"></span>
-    <span class="bar"></span>
-    <span class="bar"></span>
-  </button>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="mode-toggle" id="modeToggle" aria-label="Ativar WesleyOS" title="Ativar modo WesleyOS">
+      <span class="mode-toggle-text">W</span>
+    </button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+      <svg class="icon-moon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/><circle cx="17" cy="5" r="1.5" fill="currentColor" opacity="0.6"/><circle cx="19" cy="9" r="1" fill="currentColor" opacity="0.4"/><circle cx="15" cy="3" r="0.8" fill="currentColor" opacity="0.5"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M4.22 4.22l2.12 2.12m11.32 11.32l2.12 2.12M2 12h3m14 0h3M4.22 19.78l2.12-2.12M19.78 4.22l-2.12 2.12"/><circle cx="18" cy="6" r="1.2" fill="currentColor" opacity="0.4"/><circle cx="6" cy="18" r="1.2" fill="currentColor" opacity="0.4"/></svg>
+    </button>
+    <button class="mobile-btn" id="mobileBtn" aria-label="Menu">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div>
 </nav>
 
 <div class="manga-page">
@@ -144,8 +153,7 @@
         <div class="tone-red" style="position:absolute;inset:0;opacity:0.25;"></div>
         <div style="position:relative;z-index:2;">
           <div class="manga-label" style="color:rgba(255,255,255,0.6);">Dev Full Stack</div>
-          <div style="font-family:'Bangers',cursive;font-size:clamp(32px,5vw,56px);color:#fff;letter-spacing:3px;line-height:0.95;margin-top:8px;">São Paulo<br>Brasil</div>
-          <div style="font-size:15px;color:rgba(255,255,255,0.7);margin-top:12px;line-height:1.6;">Disponível para freelas, CLT e colaborações. Remoto ou presencial.</div>
+          <div style="font-family:'Bangers',cursive;font-size:clamp(32px,5vw,56px);color:#fff;letter-spacing:3px;line-height:0.95;margin-top:8px;text-align:center;">São Paulo<br>Brasil</div>
         </div>
       </div>
 
@@ -154,7 +162,20 @@
         <div class="tone" style="position:absolute;inset:0;opacity:0.5;"></div>
         <div style="position:relative;z-index:2;">
           <div class="manga-label" style="color:var(--red);">Foco atual</div>
-          <div style="font-size:15px;color:var(--ink);line-height:1.6;">Sistemas web com <strong>Laravel</strong>, dashboards interativos e integrações com APIs externas (Salesforce, OAuth2).</div>
+          <div class="focus-grid">
+            <div class="focus-item">
+              <div class="focus-icon">L</div>
+              <div class="focus-text"><strong>Laravel</strong><br>Sistemas web completos</div>
+            </div>
+            <div class="focus-item">
+              <div class="focus-icon">D</div>
+              <div class="focus-text"><strong>Dashboards</strong><br>Visualização de dados</div>
+            </div>
+            <div class="focus-item">
+              <div class="focus-icon">A</div>
+              <div class="focus-text"><strong>APIs</strong><br>Salesforce, OAuth2</div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -266,7 +287,7 @@
       <div class="stripe-bg" style="position:absolute;inset:0;opacity:0.5;"></div>
       <div class="panel-inner">
         <div class="manga-label red" style="margin-bottom:14px;">Projetos Pessoais</div>
-        <div class="project-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+        <div class="project-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;perspective:800px;">
 
           <div class="project-card" data-title="WesleyOS Portfolio" data-badge="live" data-badge-text="Em Produção" data-desc="Portfólio pessoal com tema de sistema operacional, terminal interativo, GitHub API para métricas em tempo real e sistema de arquivos simulado. Design responsivo com animações CSS puras." data-tags="HTML,CSS,JavaScript,GitHub API" data-github="https://github.com/WesleyS08/my-portfolio2">
             <div class="project-status live">Em Produção</div>
@@ -336,7 +357,7 @@
   <div class="panel-row">
     <div class="panel panel-paper p-full reveal" style="min-height:auto;">
       <div class="panel-inner">
-        <div class="project-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+        <div class="project-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;perspective:800px;">
 
           <div class="project-card partner" data-title="Desafio Liga Jovem" data-badge="live" data-badge-text="Em Produção &middot; WEBBA" data-desc="O Desafio Liga Jovem é um programa educacional de abrangência nacional promovido pelo Sebrae, voltado para capacitar jovens empreendedores em todo o Brasil. O sistema é um backoffice completo que gerencia todo o ciclo do programa: inscrição de participantes, organização de eventos regionais, acompanhamento de mentores e geração de relatórios. A integração com a FOCO API (plataforma Salesforce do Sebrae) sincroniza dados de participantes e instituições via OAuth2, com mapeamento de objetos Salesforce customizados. O dashboard com amCharts apresenta métricas de engajamento em tempo real. Exports assíncronos via queue processam milhares de registros sem travar a aplicação." data-tags="Laravel,MySQL,jQuery,Docker,OAuth2,Salesforce,WEBBA">
             <div class="project-status live">Em Produção &middot; WEBBA</div>
@@ -383,44 +404,34 @@
   <!-- Experiência: painel escuro grande + formação menor -->
   <div class="panel-row">
     <div class="panel panel-dark p-65 reveal" style="min-height:360px;">
-      <div class="speedlines">
-        <svg viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice">
-          <g opacity="0.06" stroke="#fff" stroke-width="0.8">
-            <line x1="350" y1="200" x2="0" y2="0"/><line x1="350" y1="200" x2="200" y2="0"/>
-            <line x1="350" y1="200" x2="500" y2="0"/><line x1="350" y1="200" x2="700" y2="0"/>
-            <line x1="350" y1="200" x2="0" y2="400"/><line x1="350" y1="200" x2="700" y2="400"/>
-          </g>
-        </svg>
-      </div>
       <div class="panel-inner" style="justify-content:flex-start;padding-top:28px;">
-        <div class="manga-label" style="color:var(--red);font-size:14px;margin-bottom:20px;">Experiência Profissional</div>
+        <div class="manga-label" style="margin-bottom:20px;">Experiência Profissional</div>
 
         <div class="timeline-item">
           <div class="timeline-dot filled"></div>
           <div class="timeline-content">
-            <div class="timeline-date" style="font-size:13px;">2025 — presente</div>
-            <div class="timeline-title" style="font-size:28px;color:#fff;">Desenvolvedor Full Stack</div>
-            <div class="timeline-org" style="font-size:14px;color:#888;">Webba Desenvolvimento de Sistemas</div>
-            <div class="timeline-desc" style="color:#aaa;">Projetos Desafio Liga Jovem e SuperNova — sistemas educacionais em produção com milhares de usuários. Laravel, MySQL, jQuery, Docker, amCharts, OpenSpout.</div>
+            <div class="timeline-date">2025 — presente</div>
+            <div class="timeline-title" style="font-size:22px;">Desenvolvedor Full Stack</div>
+            <div class="timeline-org">Webba Desenvolvimento de Sistemas</div>
+            <div class="timeline-desc">Projetos Desafio Liga Jovem e SuperNova — sistemas educacionais em produção com milhares de usuários. Laravel, MySQL, jQuery, Docker, amCharts, OpenSpout.</div>
           </div>
         </div>
 
         <div class="timeline-item">
           <div class="timeline-dot filled"></div>
           <div class="timeline-content">
-            <div class="timeline-date" style="font-size:13px;">2025</div>
-            <div class="timeline-title" style="font-size:28px;color:#fff;">Estagiário em TI</div>
-            <div class="timeline-org" style="font-size:14px;color:#888;">Tribunal de Justiça Militar de SP</div>
-            <div class="timeline-desc" style="color:#aaa;">Moodle/PHP, WordPress, Figma, automação e suporte técnico. 5+ cursos AVA. Certificado de reconhecimento por proatividade.</div>
+            <div class="timeline-date">2025</div>
+            <div class="timeline-title" style="font-size:22px;">Estagiário em TI</div>
+            <div class="timeline-org">Tribunal de Justiça Militar de SP</div>
+            <div class="timeline-desc">Moodle/PHP, WordPress, Figma, automação e suporte técnico. 5+ cursos AVA. Certificado de reconhecimento por proatividade.</div>
           </div>
         </div>
       </div>
     </div>
 
     <div class="panel panel-paper p-35 reveal" style="min-height:360px;">
-      <div class="tone" style="position:absolute;inset:0;opacity:0.4;"></div>
       <div class="panel-inner" style="justify-content:flex-start;padding-top:28px;">
-        <div class="manga-label red" style="font-size:14px;margin-bottom:20px;">Formação</div>
+        <div class="manga-label red" style="margin-bottom:20px;">Formação</div>
 
         <div class="timeline-item">
           <div class="timeline-dot"></div>
@@ -447,33 +458,32 @@
 
   <!-- Certificados: 3 painéis lado a lado alternando cores -->
   <div class="panel-row">
-    <a href="src/assets/img/certificado-tribunal.jpeg" target="_blank" rel="noopener" class="panel panel-red reveal" style="min-height:200px;width:38%;text-decoration:none;cursor:pointer;">
+    <a href="src/assets/img/certificado-tribunal.jpeg" target="_blank" rel="noopener" class="panel panel-red p-38 reveal" style="min-height:200px;text-decoration:none;cursor:pointer;">
       <div class="tone-red" style="position:absolute;inset:0;opacity:0.2;"></div>
       <div class="panel-inner">
         <div class="cert-stamp" style="color:#fff;border-color:#fff;">10M</div>
-        <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.6);font-weight:700;margin-bottom:6px;">TJMSP &middot; Dez 2025</div>
-        <div style="font-family:'Bangers',cursive;font-size:24px;color:#fff;letter-spacing:1px;line-height:1.1;margin-bottom:8px;">Certificado de Agradecimento</div>
-        <div style="font-size:13px;color:rgba(255,255,255,0.7);line-height:1.5;">Proatividade &middot; Comprometimento &middot; Urbanidade</div>
-        <div style="margin-top:12px;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#fff;opacity:0.6;">Clique para ver &rarr;</div>
+        <div class="cert-institution" style="color:rgba(255,255,255,0.6);">TJMSP &middot; Dez 2025</div>
+        <div class="cert-name" style="font-size:20px;color:#fff;">Certificado de Agradecimento</div>
+        <div class="cert-detail" style="color:rgba(255,255,255,0.7);">Proatividade &middot; Comprometimento &middot; Urbanidade</div>
+        <div style="margin-top:12px;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#fff;opacity:0.5;">Clique para ver &rarr;</div>
       </div>
     </a>
-    <a href="src/doc/Wesley.pdf" target="_blank" rel="noopener" class="panel panel-dark reveal" style="min-height:200px;width:34%;text-decoration:none;cursor:pointer;">
+    <a href="src/doc/Wesley.pdf" target="_blank" rel="noopener" class="panel panel-dark p-34 reveal" style="min-height:200px;text-decoration:none;cursor:pointer;">
       <div class="panel-inner">
         <div class="cert-stamp">12H</div>
         <div class="cert-institution">EJMSP &middot; Nov 2025</div>
-        <div class="cert-name" style="font-size:22px;">Direito Penal Internacional</div>
+        <div class="cert-name" style="font-size:18px;">Direito Penal Internacional</div>
         <div class="cert-detail">3ª Jornada &middot; 8 especialistas &middot; Cód: 0575053</div>
-        <div style="margin-top:12px;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);opacity:0.6;">Clique para ver &rarr;</div>
+        <div style="margin-top:12px;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);opacity:0.6;">Clique para ver &rarr;</div>
       </div>
     </a>
-    <a href="src/doc/Certificado_TJMSP.pdf" target="_blank" rel="noopener" class="panel panel-paper reveal" style="min-height:200px;width:28%;text-decoration:none;cursor:pointer;">
-      <div class="tone" style="position:absolute;inset:0;opacity:0.4;"></div>
+    <a href="src/doc/Certificado_TJMSP.pdf" target="_blank" rel="noopener" class="panel panel-paper p-28 reveal" style="min-height:200px;text-decoration:none;cursor:pointer;">
       <div class="panel-inner">
         <div class="cert-stamp">2H</div>
-        <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);font-weight:700;margin-bottom:6px;">TJMSP &middot; Out 2025</div>
-        <div style="font-family:'Bangers',cursive;font-size:22px;color:var(--ink);letter-spacing:1px;line-height:1.1;margin-bottom:8px;">Diversidade &amp; Assédio</div>
-        <div style="font-size:13px;color:var(--gray);line-height:1.5;">Roda de conversa &middot; Camille Cardoso</div>
-        <div style="margin-top:12px;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);opacity:0.6;">Clique para ver &rarr;</div>
+        <div class="cert-institution">TJMSP &middot; Out 2025</div>
+        <div class="cert-name" style="font-size:18px;">Diversidade &amp; Assédio</div>
+        <div class="cert-detail">Roda de conversa &middot; Camille Cardoso</div>
+        <div style="margin-top:12px;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);opacity:0.6;">Clique para ver &rarr;</div>
       </div>
     </a>
   </div>
@@ -490,16 +500,6 @@
   <!-- CTA vermelho + links escuro -->
   <div class="panel-row">
     <div class="panel panel-red p-40 reveal" style="min-height:300px;">
-      <div class="tone-red" style="position:absolute;inset:0;opacity:0.2;"></div>
-      <div class="speedlines">
-        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-          <g opacity="0.1" stroke="#fff" stroke-width="0.8">
-            <line x1="200" y1="150" x2="0" y2="0"/><line x1="200" y1="150" x2="100" y2="0"/>
-            <line x1="200" y1="150" x2="300" y2="0"/><line x1="200" y1="150" x2="400" y2="0"/>
-            <line x1="200" y1="150" x2="0" y2="300"/><line x1="200" y1="150" x2="400" y2="300"/>
-          </g>
-        </svg>
-      </div>
       <div class="panel-inner">
         <div class="manga-title white" style="font-size:clamp(36px,5vw,56px);margin-bottom:12px;">VAMOS<br>TRABALHAR<br>JUNTOS?</div>
         <div style="width:50px;height:4px;background:#fff;margin-bottom:14px;opacity:0.5;"></div>
@@ -509,7 +509,7 @@
 
     <div class="panel panel-dark p-60 reveal" style="min-height:300px;">
       <div class="panel-inner" style="justify-content:center;gap:0;">
-        <div class="manga-label" style="color:var(--red);margin-bottom:20px;font-size:14px;">Canais de contato</div>
+        <div class="manga-label" style="margin-bottom:20px;">Canais de contato</div>
         <a href="mailto:wesleysilvadossantos002@gmail.com" class="contact-link">
           <div class="contact-icon" style="width:44px;height:44px;font-size:18px;">@</div>
           <div><div class="contact-text" style="font-size:14px;">wesleysilvadossantos002@gmail.com</div><div class="contact-sub">Email</div></div>
@@ -529,9 +529,8 @@
   <!-- Formulário de contato -->
   <div class="panel-row">
     <div class="panel panel-paper p-full reveal" style="min-height:auto;">
-      <div class="tone" style="position:absolute;inset:0;opacity:0.3;"></div>
       <div class="panel-inner" style="padding:36px 40px;">
-        <div class="manga-label red" style="font-size:14px;margin-bottom:16px;text-align:center;">Enviar mensagem</div>
+        <div class="manga-label red" style="margin-bottom:16px;text-align:center;">Enviar mensagem</div>
         <form id="contactForm" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:700px;margin:0 auto;">
           <input type="text" name="name" placeholder="Seu nome" required style="padding:12px 16px;border:3px solid var(--ink);background:var(--paper);font-family:'Comic Neue',cursive;font-size:14px;outline:none;transition:border-color .2s;">
           <input type="email" name="email" placeholder="Seu email" required style="padding:12px 16px;border:3px solid var(--ink);background:var(--paper);font-family:'Comic Neue',cursive;font-size:14px;outline:none;transition:border-color .2s;">
@@ -567,7 +566,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.umd.js"></script>
+<script src="https://unpkg.com/three@0.168.0/build/three.min.js"></script>
 <script src="js/manga.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/tilt.js"></script>
+<script src="js/three-scene.js"></script>
 </body>
 </html>
