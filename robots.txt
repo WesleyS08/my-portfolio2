@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wesleys08.github.io/my-portfolio2/sitemap.xml

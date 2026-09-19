@@ -5,7 +5,10 @@
       "Bash(npx --yes playwright --version)",
       "Bash(netstat -ano)",
       "Bash(taskkill //F //PID 38504)",
-      "Bash(node test-scouter.js)"
+      "Bash(node test-scouter.js)",
+      "Bash(curl -s \"https://data.jsdelivr.com/v1/packages/npm/three@0.169.0\")",
+      "Bash(python3 -c 'import json,sys; d=json.load\\(sys.stdin\\); *)",
+      "Bash(node -e ' *)"
     ]
   }
 }
