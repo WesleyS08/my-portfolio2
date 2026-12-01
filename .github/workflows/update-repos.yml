@@ -14,28 +14,46 @@ jobs:
 
     steps:
       - name: Checkout do repositório
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Instalar dependências
         run: sudo apt-get update && sudo apt-get install -y jq bc
 
       - name: Buscar repositórios
         run: |
+          set -euo pipefail
           echo "Buscando repositórios..."
-          curl -s -H "Authorization: token ${{ secrets.PERSONAL_TOKEN }}" \
-               -H "Accept: application/vnd.github.v3+json" \
-               "https://api.github.com/users/WesleyS08/repos?per_page=100" \
-               > repos.json
+          page=1
+          : > repos.ndjson
+          while :; do
+            curl -fsS --retry 3 --max-time 30 \
+                 -H "Authorization: Bearer ${{ github.token }}" \
+                 -H "Accept: application/vnd.github+json" \
+                 "https://api.github.com/users/WesleyS08/repos?per_page=100&page=$page" > page.json
+            count=$(jq 'length' page.json)
+            jq -c '.[] | select(.fork | not)' page.json >> repos.ndjson
+            echo "Página $page: $count repositórios"
+            if [ "$count" -lt 100 ]; then break; fi
+            page=$((page + 1))
+          done
+          jq -s '.' repos.ndjson > repos.json
+          rm -f page.json repos.ndjson
           
-          total_repos=$(jq -r 'length' repos.json)
-          echo "Total de repositórios: $total_repos"
+          total_repos=$(jq 'length' repos.json)
+          echo "Total de repositórios (sem forks): $total_repos"
+          if ! jq -e 'type == "array"' repos.json >/dev/null 2>&1; then
+            echo "ERRO: a API não retornou lista de repositórios. Resposta:"
+            jq -r 'if type == "object" then (.message // .) else . end' repos.json || cat repos.json
+            exit 1
+          fi
 
-      - name: Debug - Mostrar conteúdo de repos.json
-        run: cat repos.json
+      - name: Debug - Resumo dos repositórios
+        run: jq -r '.[] | "\(.full_name)\t\(.language // "—")\tfork=\(.fork)"' repos.json
 
       - name: Processar linguagens
         run: |
           set -euo pipefail
+          export LC_ALL=C
           echo "Iniciando processamento de linguagens..."
 
           declare -A lang_bytes=()
@@ -44,7 +62,7 @@ jobs:
           errors=0
           total_repos=$(jq -r 'length' repos.json)
 
-          repos=$(jq -r '.[].name' repos.json)
+          repos=$(jq -r '.[].name // empty' repos.json)
           echo "Repositórios para processar: $total_repos"
 
           for repo in $repos; do
@@ -58,12 +76,14 @@ jobs:
             lang_data=""
             success=0
             for attempt in {1..5}; do
-              lang_data=$(curl --max-time 20 -s -H "Authorization: token ${{ secrets.PERSONAL_TOKEN }}" \
-                                -H "Accept: application/vnd.github.v3+json" \
-                                "https://api.github.com/repos/WesleyS08/$repo/languages") || true
-              if jq -e . >/dev/null 2>&1 <<<"$lang_data"; then
-                success=1
-                break
+              if lang_data=$(curl -fsS --retry 2 --max-time 20 \
+                    -H "Authorization: Bearer ${{ github.token }}" \
+                    -H "Accept: application/vnd.github+json" \
+                    "https://api.github.com/repos/WesleyS08/$repo/languages"); then
+                if jq -e 'type == "object" and (has("message") | not)' >/dev/null 2>&1 <<<"$lang_data"; then
+                  success=1
+                  break
+                fi
               fi
               echo "Erro ao buscar dados para $repo. Tentativa $attempt de 5..."
               sleep $((attempt * 10))

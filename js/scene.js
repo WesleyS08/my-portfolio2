@@ -41,7 +41,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.m
   }
   var nodeGeo = new THREE.BufferGeometry();
   nodeGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  var nodeMat = new THREE.PointsMaterial({ color: 0x8b5cf6, size: 0.055, transparent:true, opacity:0.9 });
+  var nodeMat = new THREE.PointsMaterial({ color: 0xeb883b, size: 0.055, transparent:true, opacity:0.9 });
   var points = new THREE.Points(nodeGeo, nodeMat);
   group.add(points);
 
@@ -63,7 +63,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.m
   var lineGeo = new THREE.BufferGeometry();
   lineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(linePositions), 3));
   var lineColorBase = new THREE.Color(0x2a2d3a);
-  var lineColorLit = new THREE.Color(0x8b5cf6);
+  var lineColorLit = new THREE.Color(0xeb883b);
   var lineMat = new THREE.LineBasicMaterial({ color: lineColorBase.clone(), transparent:true, opacity:0.5 });
   var lines = new THREE.LineSegments(lineGeo, lineMat);
   group.add(lines);

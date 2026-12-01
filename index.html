@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wesley Silva — Full Stack Developer</title>
+<title>Wesley Silva | Full Stack Developer</title>
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%2307080b'/><text x='32' y='44' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='32' fill='%23fff'>W</text><rect x='0' y='56' width='64' height='8' fill='%238b5cf6'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%2307080b'/><text x='32' y='44' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='32' fill='%23fff'>W</text><rect x='0' y='56' width='64' height='8' fill='%23eb883b'/></svg>">
 
-<meta name="description" content="Desenvolvedor Full-Stack com experiência em Laravel, PHP, JavaScript e integrações de dados em produção. Disponível para freelance e CLT.">
+<meta name="description" content="Desenvolvedor Full-Stack com experiência em Laravel, PHP, JavaScript e integrações de dados em produção.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wesley Silva | Portfólio Full Stack">
 <meta property="og:description" content="Desenvolvedor Full-Stack com experiência em Laravel, PHP, JavaScript e integrações de dados em produção.">
@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="src/styles/cinematic.css">
+<script>document.documentElement.classList.add('js')</script>
 
 <script type="application/ld+json">
 {
@@ -38,10 +39,12 @@
 </head>
 <body>
 
+<a class="skip" href="#sobre">Pular para o conteúdo</a>
+
 <div id="scroll-progress"></div>
 
 <!-- ══ NAV ══ -->
-<nav>
+<nav aria-label="Principal">
   <a href="#" class="nav-logo">Wesley<span>.</span>dev</a>
   <div class="nav-links">
     <a href="#sobre">Sobre</a>
@@ -50,7 +53,7 @@
     <a href="#experiencia">Experiência</a>
     <a href="#contato">Contato</a>
   </div>
-  <button class="mobile-btn" id="mobileBtn" aria-label="Abrir menu">
+  <button class="mobile-btn" id="mobileBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
     <span class="bar"></span><span class="bar"></span><span class="bar"></span>
   </button>
 </nav>
@@ -64,6 +67,8 @@
   <a href="#contato">Contato</a>
 </div>
 
+<main>
+
 <!-- ══════════════════════════════════════════
      ABERTURA — cena Three.js pinned
      data-kairogen-slot="opening-scene": composição abstrata escura,
@@ -73,9 +78,8 @@
 <section class="opening">
   <div id="openingCanvas"></div>
   <div class="opening-overlay">
-    <div class="opening-eyebrow">Full Stack Developer</div>
-    <div class="opening-name">WESLEY<br>SILVA</div>
-    <div class="opening-role">Laravel · PHP · Sistemas em produção · Integrações de dados</div>
+    <h1 class="opening-name">WESLEY<br>SILVA</h1>
+    <div class="opening-role">Full Stack Developer: Laravel, PHP e integrações de dados em produção</div>
   </div>
   <div class="opening-scroll-hint">Scroll</div>
 </section>
@@ -86,7 +90,6 @@
 <section class="chapter about" id="sobre">
   <div class="container">
     <div class="chapter-head reveal">
-      <span class="chapter-num">01</span>
       <h2 class="chapter-title">Sobre</h2>
       <div class="chapter-line"></div>
     </div>
@@ -94,16 +97,14 @@
     <div class="about-grid">
       <div class="about-main reveal">
         <p class="about-lead">
-          Desenvolvo <strong>sistemas em produção</strong> para instituições públicas e empresas
-          educacionais — de integrações com Salesforce via OAuth2 a exports assíncronos de
-          <strong>300 mil+ linhas</strong> e dashboards com milhares de usuários ativos.
+          Construo backoffices, integrações e relatórios que <strong>rodam em produção</strong>.
+          O trabalho aparece em dashboards usados por gestores públicos todos os dias.
         </p>
         <div class="about-meta">
           <span class="pill">Laravel</span>
           <span class="pill">PHP 8+</span>
           <span class="pill">MySQL</span>
           <span class="pill">Docker</span>
-          <span class="pill filled">Disponível para freelance &amp; CLT</span>
         </div>
       </div>
 
@@ -114,10 +115,9 @@
             <img src="https://github.com/WesleyS08.png?size=400" alt="Foto de Wesley Silva" loading="lazy">
           </figure>
         </div>
-        <p class="about-note">Aberto a novas oportunidades — freelance ou CLT, remoto ou presencial.</p>
         <div class="about-fact">
           <span>Nível</span>
-          <b>Full stack júnior/pleno &middot; profissionalmente ativo desde 2025</b>
+          <b>Full stack júnior/pleno, profissionalmente ativo desde 2025</b>
         </div>
         <div class="about-fact">
           <span>Localização</span>
@@ -125,7 +125,7 @@
         </div>
         <div class="about-fact">
           <span>Foco atual</span>
-          <b>Laravel &middot; Dashboards &middot; APIs</b>
+          <b>Laravel, dashboards e APIs</b>
         </div>
         <div class="about-fact">
           <span>Formação</span>
@@ -155,13 +155,19 @@
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Laravel</span><span class="sep">·</span><span class="fill">PHP</span><span class="sep">·</span><span>Salesforce</span><span class="sep">·</span><span>Moodle</span><span class="sep">·</span><span class="fill">amCharts</span><span class="sep">·</span><span>OpenSpout</span><span class="sep">·</span><span>Python</span><span class="sep">·</span><span class="fill">Three.js</span><span class="sep">·</span>
+    <span>Laravel</span><span class="sep">·</span><span class="fill">PHP</span><span class="sep">·</span><span>Salesforce</span><span class="sep">·</span><span>Moodle</span><span class="sep">·</span><span class="fill">amCharts</span><span class="sep">·</span><span>OpenSpout</span><span class="sep">·</span><span>Python</span><span class="sep">·</span><span class="fill">Three.js</span><span class="sep">·</span>
+  </div>
+</div>
+
 <!-- ══════════════════════════════════════════
      02 — STACK
      ══════════════════════════════════════════ -->
 <section class="chapter" id="stack">
   <div class="container">
     <div class="chapter-head reveal">
-      <span class="chapter-num">02</span>
       <h2 class="chapter-title">Stack</h2>
       <div class="chapter-line"></div>
     </div>
@@ -217,7 +223,7 @@
     </div>
 
     <div class="lang-panel reveal">
-      <div class="lang-panel-title">Linguagens · GitHub (repositórios públicos)</div>
+      <div class="lang-panel-title">Linguagens no GitHub (repositórios públicos)</div>
       <div class="lang-list" id="gh-languages"></div>
     </div>
   </div>
@@ -229,13 +235,13 @@
 <section class="chapter" id="projetos" style="padding-bottom:0;">
   <div class="container">
     <div class="chapter-head reveal">
-      <span class="chapter-num">03</span>
       <h2 class="chapter-title">Projetos</h2>
       <div class="chapter-line"></div>
     </div>
   </div>
 
   <div class="projects-stack">
+    <div class="stack-rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <div class="project-panel">
       <span class="project-index">01 / 06</span>
@@ -245,10 +251,8 @@
           <div class="project-org">Webba Desenvolvimento de Sistemas</div>
           <h3 class="project-title">Desafio Liga Jovem</h3>
           <p class="project-desc">
-            Implementei o módulo de inscrições e o painel de acompanhamento de mentores do backoffice deste
-            programa nacional do Sebrae, incluindo a integração OAuth2 com a API Salesforce (FOCO) para
-            sincronizar dados de participantes em tempo real e o dashboard em amCharts que gestores usam hoje
-            para acompanhar engajamento por região. Exports assíncronos via fila processam milhares de registros
+            Inscrições, painel de mentores e dashboard em amCharts do backoffice do programa nacional do Sebrae,
+            com integração OAuth2 à API Salesforce (FOCO). Exports assíncronos processam milhares de registros
             sem travar a aplicação.
           </p>
           <div class="project-tags"><span>Laravel</span><span>MySQL</span><span>jQuery</span><span>Docker</span><span>OAuth2</span><span>Salesforce</span></div>
@@ -256,8 +260,38 @@
         <!-- data-kairogen-slot="project-liga-jovem": mockup de dashboard educacional, mapa/gráficos de engajamento, paleta dark + roxo -->
         <figure class="project-visual" data-kairogen-slot="project-liga-jovem">
           <span class="corner tl"></span><span class="corner br"></span>
-          <span class="project-visual-glyph">LJ</span>
-          <figcaption>Fig. 01 — Webba</figcaption>
+          <svg class="project-schematic" viewBox="0 0 400 300" aria-hidden="true">
+            <rect class="ln" x="40" y="40" width="320" height="200" rx="4"/>
+            <line class="ln" x1="40" y1="68" x2="360" y2="68"/>
+            <rect class="fill" x="52" y="50" width="10" height="10" rx="2"/>
+            <line class="ln" x1="70" y1="55" x2="130" y2="55"/>
+            <line class="ln" x1="70" y1="61" x2="104" y2="61"/>
+            <circle class="dot" cx="330" cy="55" r="2"/>
+            <circle class="dot" cx="341" cy="55" r="2"/>
+            <circle class="dot" cx="352" cy="55" r="2"/>
+            <rect class="ln" x="52" y="80" width="90" height="40" rx="3"/>
+            <rect class="ln" x="155" y="80" width="90" height="40" rx="3"/>
+            <rect class="ln" x="258" y="80" width="90" height="40" rx="3"/>
+            <line class="lit" x1="62" y1="94" x2="92" y2="94"/>
+            <line class="ln" x1="62" y1="104" x2="118" y2="104"/>
+            <line class="lit" x1="165" y1="94" x2="200" y2="94"/>
+            <line class="ln" x1="165" y1="104" x2="218" y2="104"/>
+            <line class="lit" x1="268" y1="94" x2="296" y2="94"/>
+            <line class="ln" x1="268" y1="104" x2="322" y2="104"/>
+            <rect class="ln" x="52" y="132" width="170" height="96" rx="3"/>
+            <line class="ln" x1="52" y1="164" x2="222" y2="164"/>
+            <line class="ln" x1="52" y1="188" x2="222" y2="188"/>
+            <path class="fill" d="M62 206 84 192 106 198 128 176 150 182 172 160 194 168 214 146 214 218 62 218 Z"/>
+            <polyline class="lit" points="62,206 84,192 106,198 128,176 150,182 172,160 194,168 214,146"/>
+            <rect class="ln" x="234" y="132" width="114" height="96" rx="3"/>
+            <path class="ln" d="M252 150 286 146 312 158 330 152 334 176 318 190 322 208 298 214 286 200 262 204 258 186 268 172 Z"/>
+            <circle class="dot" cx="272" cy="168" r="2.5"/>
+            <circle class="dot" cx="292" cy="162" r="2.5"/>
+            <circle class="dot" cx="306" cy="180" r="2.5"/>
+            <circle class="dot" cx="286" cy="192" r="2.5"/>
+            <circle class="dot" cx="312" cy="200" r="2.5"/>
+          </svg>
+          <figcaption>Esquema do painel, sem captura pública</figcaption>
         </figure>
       </div>
     </div>
@@ -270,19 +304,43 @@
           <div class="project-org">Webba Desenvolvimento de Sistemas</div>
           <h3 class="project-title">SuperNova</h3>
           <p class="project-desc">
-            O export original de dados educacionais estourava o limite de memória do PHP em datasets acima
-            de 50 mil linhas. Redesenhei o processo com streaming via OpenSpout, processando 300 mil+ linhas
-            em menos de 2 minutos sem picos de memória — hoje é a exportação usada por gestores do Sebrae em
-            todo o Brasil. Também implementei o mapa do Brasil em amCharts 4 com drill-down por região e o
-            sistema de permissões granulares por role.
+            Export de 300 mil+ linhas em menos de 2 minutos com streaming via OpenSpout, substituindo o processo
+            que estourava a memória do PHP acima de 50 mil linhas. Também entreguei o mapa do Brasil em amCharts 4
+            com drill-down por região e permissões por role.
           </p>
           <div class="project-tags"><span>Laravel</span><span>amCharts</span><span>OpenSpout</span><span>MySQL</span></div>
         </div>
         <!-- data-kairogen-slot="project-supernova": mapa do Brasil estilizado com pontos de dados, paleta dark + roxo -->
         <figure class="project-visual" data-kairogen-slot="project-supernova">
           <span class="corner tl"></span><span class="corner br"></span>
-          <span class="project-visual-glyph">SN</span>
-          <figcaption>Fig. 02 — Webba</figcaption>
+          <svg class="project-schematic" viewBox="0 0 400 300" aria-hidden="true">
+            <line class="ln" x1="96" y1="129" x2="124" y2="129"/>
+            <line class="ln" x1="184" y1="129" x2="212" y2="129"/>
+            <line class="ln" x1="272" y1="129" x2="288" y2="129"/>
+            <polygon class="dot" points="288,125 296,129 288,133"/>
+            <rect class="ln" x="36" y="108" width="60" height="42" rx="3"/>
+            <rect class="ln" x="124" y="108" width="60" height="42" rx="3"/>
+            <rect class="ln" x="212" y="108" width="60" height="42" rx="3"/>
+            <rect class="lit" x="300" y="108" width="60" height="42" rx="3"/>
+            <text x="52" y="134">JOB</text>
+            <text x="136" y="134">FILA</text>
+            <text x="224" y="134">WORKER</text>
+            <text x="310" y="134">ARQUIVO</text>
+            <line class="ln" x1="124" y1="96" x2="124" y2="80"/>
+            <line class="ln" x1="136" y1="96" x2="136" y2="68"/>
+            <line class="ln" x1="148" y1="96" x2="148" y2="76"/>
+            <line class="ln" x1="160" y1="96" x2="160" y2="62"/>
+            <line class="ln" x1="172" y1="96" x2="172" y2="84"/>
+            <line class="ln" x1="36" y1="182" x2="120" y2="182"/>
+            <line class="ln" x1="36" y1="194" x2="152" y2="194"/>
+            <line class="ln" x1="36" y1="206" x2="104" y2="206"/>
+            <line class="lit" x1="36" y1="218" x2="196" y2="218"/>
+            <line class="ln" x1="36" y1="230" x2="168" y2="230"/>
+            <text class="num" x="292" y="212">300k</text>
+            <text x="292" y="226">linhas / job</text>
+            <text x="292" y="244">em 2 min</text>
+          </svg>
+          <figcaption>Esquema do pipeline de exportação, sem captura pública</figcaption>
         </figure>
       </div>
     </div>
@@ -295,17 +353,45 @@
           <div class="project-org">Tribunal de Justiça Militar de SP</div>
           <h3 class="project-title">Plataforma AVA</h3>
           <p class="project-desc">
-            Desenvolvi em PHP uma automação que substituiu o controle manual de presença em eventos
-            institucionais — antes feito em planilha — integrada à plataforma Moodle. Também criei e mantive
-            5+ cursos completos no AVA, prestando suporte técnico contínuo aos usuários internos do Tribunal.
+            Automação em PHP para controle de presença em eventos institucionais, integrada ao Moodle e no lugar
+            de planilhas manuais. Também criei e mantive 5+ cursos no AVA e presto suporte técnico aos usuários
+            internos do Tribunal.
           </p>
           <div class="project-tags"><span>Moodle</span><span>PHP</span><span>Automação</span></div>
         </div>
         <!-- data-kairogen-slot="project-ava": interface de ambiente virtual de aprendizagem institucional, paleta dark + roxo -->
         <figure class="project-visual" data-kairogen-slot="project-ava">
           <span class="corner tl"></span><span class="corner br"></span>
-          <span class="project-visual-glyph">AVA</span>
-          <figcaption>Fig. 03 — TJMSP</figcaption>
+          <svg class="project-schematic" viewBox="0 0 400 300" aria-hidden="true">
+            <rect class="lit" x="160" y="46" width="80" height="34" rx="3"/>
+            <text x="186" y="67">AVA</text>
+            <line class="ln" x1="200" y1="80" x2="200" y2="96"/>
+            <line class="ln" x1="80" y1="96" x2="320" y2="96"/>
+            <line class="ln" x1="80" y1="96" x2="80" y2="112"/>
+            <line class="ln" x1="200" y1="96" x2="200" y2="112"/>
+            <line class="ln" x1="320" y1="96" x2="320" y2="112"/>
+            <rect class="ln" x="45" y="112" width="70" height="34" rx="3"/>
+            <rect class="ln" x="165" y="112" width="70" height="34" rx="3"/>
+            <rect class="ln" x="285" y="112" width="70" height="34" rx="3"/>
+            <text x="58" y="133">MÓD 1</text>
+            <text x="178" y="133">MÓD 2</text>
+            <text x="298" y="133">MÓD 3</text>
+            <rect class="ln" x="45" y="158" width="70" height="4" rx="2"/>
+            <rect class="dot" x="45" y="158" width="53" height="4" rx="2"/>
+            <rect class="ln" x="165" y="158" width="70" height="4" rx="2"/>
+            <rect class="dot" x="165" y="158" width="39" height="4" rx="2"/>
+            <rect class="ln" x="285" y="158" width="70" height="4" rx="2"/>
+            <rect class="dot" x="285" y="158" width="24" height="4" rx="2"/>
+            <line class="ln" x1="80" y1="166" x2="80" y2="186"/>
+            <line class="ln" x1="200" y1="166" x2="200" y2="186"/>
+            <line class="ln" x1="320" y1="166" x2="320" y2="186"/>
+            <rect class="ln" x="52" y="186" width="56" height="22" rx="2"/>
+            <rect class="ln" x="172" y="186" width="56" height="22" rx="2"/>
+            <rect class="ln" x="292" y="186" width="56" height="22" rx="2"/>
+            <text class="num" x="45" y="244">5+</text>
+            <text x="86" y="244">cursos</text>
+          </svg>
+          <figcaption>Esquema da estrutura do AVA, sem captura pública</figcaption>
         </figure>
       </div>
     </div>
@@ -318,17 +404,17 @@
           <div class="project-org">Projeto pessoal</div>
           <h3 class="project-title">SALV</h3>
           <p class="project-desc">
-            Sistema de Alerta Laboratorial com Visão: construí em Python um pipeline de visão computacional
-            para monitoramento de segurança em laboratórios, com detecção e rastreamento de objetos em tempo
-            real e integração IoT para disparar alertas automaticamente.
+            Sistema de Alerta Laboratorial com Visão: pipeline em Python para monitoramento de segurança em
+            laboratórios, com detecção e rastreamento de objetos em tempo real. A integração IoT dispara alertas
+            automaticamente.
           </p>
           <div class="project-tags"><span>Python</span><span>OpenCV</span><span>IoT</span></div>
-          <a class="project-link" href="https://github.com/WesleyS08/SALV" target="_blank" rel="noopener">Ver no GitHub →</a>
+          <a class="project-link" href="https://github.com/WesleyS08/SALV" target="_blank" rel="noopener">Ver no GitHub</a>
         </div>
         <figure class="project-visual has-photo">
           <span class="corner tl"></span><span class="corner br"></span>
           <img src="src/assets/portfolio/SALV.jpg" alt="Tela do app SALV" loading="lazy">
-          <figcaption>Fig. 04 — Pessoal</figcaption>
+          <figcaption>Fig. 04: Pessoal</figcaption>
         </figure>
       </div>
     </div>
@@ -341,17 +427,16 @@
           <div class="project-org">Projeto de estudo em IoT</div>
           <h3 class="project-title">EcoSocket</h3>
           <p class="project-desc">
-            Projeto pessoal de automação residencial com microcontrolador C++ e comunicação bidirecional via
-            WebSocket, construído para estudar controle remoto em tempo real: interface web para acionar
-            dispositivos e acompanhar consumo de energia.
+            Automação residencial com microcontrolador C++ e WebSocket, construída para estudar controle remoto
+            em tempo real. A interface web aciona dispositivos e acompanha o consumo de energia.
           </p>
           <div class="project-tags"><span>C++</span><span>IoT</span><span>WebSocket</span></div>
-          <a class="project-link" href="https://github.com/WesleyS08/EcoSocket" target="_blank" rel="noopener">Ver no GitHub →</a>
+          <a class="project-link" href="https://github.com/WesleyS08/EcoSocket" target="_blank" rel="noopener">Ver no GitHub</a>
         </div>
         <figure class="project-visual has-photo">
           <span class="corner tl"></span><span class="corner br"></span>
           <img src="src/assets/portfolio/EcoSocket.jpg" alt="Protótipo do EcoSocket" loading="lazy">
-          <figcaption>Fig. 05 — Pessoal</figcaption>
+          <figcaption>Fig. 05: Pessoal</figcaption>
         </figure>
       </div>
     </div>
@@ -364,17 +449,16 @@
           <div class="project-org">Projeto pessoal</div>
           <h3 class="project-title">Sistema de Emprego</h3>
           <p class="project-desc">
-            Construí uma plataforma web para gerenciamento de vagas com cadastro de candidatos e empresas,
-            um painel administrativo com filtros avançados e relatórios, e regras de matching por
-            palavras-chave de perfil e vaga.
+            Plataforma web de vagas com cadastro de candidatos e empresas, painel administrativo com filtros
+            avançados e relatórios. Matching por palavras-chave entre perfil e vaga.
           </p>
           <div class="project-tags"><span>PHP</span><span>MySQL</span></div>
-          <a class="project-link" href="https://github.com/WesleyS08/Sistema_de_Emprego" target="_blank" rel="noopener">Ver no GitHub →</a>
+          <a class="project-link" href="https://github.com/WesleyS08/Sistema_de_Emprego" target="_blank" rel="noopener">Ver no GitHub</a>
         </div>
         <figure class="project-visual has-photo">
           <span class="corner tl"></span><span class="corner br"></span>
           <img src="src/assets/portfolio/Sistema_de_Emprego.jpg" alt="Tela do Sistema de Emprego" loading="lazy">
-          <figcaption>Fig. 06 — Pessoal</figcaption>
+          <figcaption>Fig. 06: Pessoal</figcaption>
         </figure>
       </div>
     </div>
@@ -388,7 +472,6 @@
 <section class="chapter" id="experiencia">
   <div class="container">
     <div class="chapter-head reveal">
-      <span class="chapter-num">04</span>
       <h2 class="chapter-title">Experiência</h2>
       <div class="chapter-line"></div>
     </div>
@@ -400,14 +483,14 @@
       <div class="timeline-track">
 
         <div class="timeline-node">
-          <div class="timeline-date">2019 — 2020</div>
+          <div class="timeline-date">2019–2020</div>
           <div class="timeline-title">Técnico em Redes</div>
           <div class="timeline-org">Etec Embu das Artes</div>
           <div class="timeline-desc">Infraestrutura, segurança, cabeamento estruturado e administração de servidores.</div>
         </div>
 
         <div class="timeline-node">
-          <div class="timeline-date">2022 — 2025</div>
+          <div class="timeline-date">2022–2025</div>
           <div class="timeline-title">Tecnólogo em Dev Multiplataforma</div>
           <div class="timeline-org">Fatec Zona Sul</div>
           <div class="timeline-desc">Web, mobile, cloud, banco de dados, segurança e inteligência artificial.</div>
@@ -425,15 +508,15 @@
           <div class="timeline-date">2025</div>
           <div class="timeline-title">Estagiário em TI</div>
           <div class="timeline-org">Tribunal de Justiça Militar de SP</div>
-          <div class="timeline-desc">Moodle/PHP, WordPress, Figma, automação e suporte técnico. 5+ cursos no AVA institucional. Certificado de reconhecimento por proatividade.</div>
+          <div class="timeline-desc">Moodle/PHP, WordPress, Figma, automação e suporte técnico. 5+ cursos no AVA institucional e certificado de reconhecimento por proatividade.</div>
         </div>
 
         <div class="timeline-node current">
-          <span class="timeline-kind">Trabalho &middot; Atual</span>
-          <div class="timeline-date">2025 — presente</div>
+          <span class="timeline-kind">Trabalho atual</span>
+          <div class="timeline-date">2025–presente</div>
           <div class="timeline-title">Desenvolvedor Full Stack</div>
           <div class="timeline-org">Webba Desenvolvimento de Sistemas</div>
-          <div class="timeline-desc">Responsável pela integração OAuth2 com Salesforce e pelo dashboard de engajamento (Desafio Liga Jovem), e pelo pipeline de exportação assíncrona que processa 300 mil+ linhas em menos de 2 minutos (SuperNova) — ambos em produção, usados por gestores do Sebrae em todo o Brasil.</div>
+          <div class="timeline-desc">Dois sistemas em produção no Sebrae: Desafio Liga Jovem e SuperNova.</div>
         </div>
 
       </div>
@@ -441,29 +524,41 @@
   </div>
 </section>
 
+<div class="proof">
+  <div class="container proof-inner reveal">
+    <div class="proof-mark">2025</div>
+    <p class="proof-quote">Reconhecimento institucional por proatividade e comprometimento no Tribunal de Justiça Militar de São Paulo.</p>
+    <div class="proof-src">Certificado de Agradecimento, TJMSP</div>
+  </div>
+</div>
+
 <!-- ══════════════════════════════════════════
      CERTIFICADOS
      ══════════════════════════════════════════ -->
-<section class="chapter" style="padding-top:60px;">
+<section class="chapter" id="certificados" style="padding-top:60px;">
   <div class="container">
+    <div class="chapter-head reveal">
+      <h2 class="chapter-title">Certificados</h2>
+      <div class="chapter-line"></div>
+    </div>
     <div class="cert-grid reveal">
       <a href="src/assets/img/certificado-tribunal.jpeg" target="_blank" rel="noopener" class="cert-card">
-        <div class="cert-org">TJMSP · Dezembro 2025</div>
+        <div class="cert-org">TJMSP, Dezembro 2025</div>
         <div class="cert-name">Certificado de Agradecimento</div>
-        <div class="cert-detail">Proatividade · Comprometimento · Urbanidade</div>
-        <div class="cert-cta">Ver certificado →</div>
+        <div class="cert-detail">Proatividade, comprometimento, urbanidade</div>
+        <div class="cert-cta">Ver certificado</div>
       </a>
       <a href="src/doc/Wesley.pdf" target="_blank" rel="noopener" class="cert-card">
-        <div class="cert-org">EJMSP · Novembro 2025</div>
+        <div class="cert-org">EJMSP, Novembro 2025</div>
         <div class="cert-name">Direito Penal Internacional</div>
-        <div class="cert-detail">3ª Jornada · 8 especialistas · Cód. 0575053 · 12h</div>
-        <div class="cert-cta">Ver certificado →</div>
+        <div class="cert-detail">3ª Jornada, 8 especialistas, Cód. 0575053, 12h</div>
+        <div class="cert-cta">Ver certificado</div>
       </a>
       <a href="src/doc/Certificado_TJMSP.pdf" target="_blank" rel="noopener" class="cert-card">
-        <div class="cert-org">TJMSP · Outubro 2025</div>
+        <div class="cert-org">TJMSP, Outubro 2025</div>
         <div class="cert-name">Diversidade &amp; Assédio</div>
-        <div class="cert-detail">Roda de conversa · Camille Cardoso · 2h</div>
-        <div class="cert-cta">Ver certificado →</div>
+        <div class="cert-detail">Roda de conversa, Camille Cardoso, 2h</div>
+        <div class="cert-cta">Ver certificado</div>
       </a>
     </div>
   </div>
@@ -475,7 +570,6 @@
 <section class="chapter" id="contato">
   <div class="container">
     <div class="chapter-head reveal">
-      <span class="chapter-num">05</span>
       <h2 class="chapter-title">Contato</h2>
       <div class="chapter-line"></div>
     </div>
@@ -484,7 +578,6 @@
       <div class="contact-cta">
         <h3>Vamos trabalhar juntos?</h3>
         <p>Interesse maior em projetos com Laravel/PHP, integrações de dados e dashboards.</p>
-        <button class="cv-btn" disabled title="Em breve">Baixar currículo ↓</button>
       </div>
       <div class="contact-links">
         <a class="contact-link" href="mailto:wesleysilvadossantos002@gmail.com">
@@ -504,13 +597,15 @@
   </div>
 </section>
 
+</main>
+
 <footer>
-  &copy; 2026 <strong>Wesley Silva</strong> — Feito com café e código.
+  &copy; 2026 <strong>Wesley Silva</strong><br>Feito com café e código.
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script type="module" src="js/scene.js"></script>
-<script src="js/cinematic.js"></script>
+<script defer src="js/cinematic.js"></script>
 </body>
 </html>
