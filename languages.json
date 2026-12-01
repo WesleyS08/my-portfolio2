@@ -1,18 +1,17 @@
 {
-  "total_repositories": 44,
-  "processed_repositories": 43,
+  "total_repositories": 43,
+  "processed_repositories": 42,
   "errors": 0,
   "languages": {
-    "Python": 34.04,
-    "TypeScript": 11.79,
-    "JavaScript": 3.49,
-    "Java": 23.46,
-    "CSS": 3.11,
-    "C++": 0.83,
-    "PHP": 19.18,
+    "Python": 37.41,
+    "TypeScript": 5.82,
+    "JavaScript": 2.66,
+    "Java": 25.78,
+    "CSS": 2.14,
+    "C++": 0.91,
+    "PHP": 21.08,
     "PLpgSQL": 0.00,
-    "Jupyter Notebook": 1.00,
-    "Kotlin": 0.06,
-    "HTML": 2.98
+    "Jupyter Notebook": 1.10,
+    "HTML": 3.04
   }
 }
